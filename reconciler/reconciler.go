@@ -18,7 +18,6 @@ type reconciler[Obj comparable] struct {
 	config               config[Obj]
 	retries              *retries
 	externalPruneTrigger chan struct{}
-	primaryIndexer       statedb.Indexer[Obj]
 	progress             *progressTracker
 }
 
@@ -57,16 +56,15 @@ func (r *reconciler[Obj]) reconcileLoop(ctx context.Context, health cell.Health)
 		initialTxn           statedb.ReadTxn
 
 		incremental = incremental[Obj]{
-			moduleID:       r.ModuleID,
-			name:           r.config.Name,
-			metrics:        r.config.Metrics,
-			config:         &r.config,
-			retries:        r.retries,
-			primaryIndexer: r.primaryIndexer,
-			db:             r.DB,
-			table:          r.config.Table,
-			results:        make(map[Obj]opResult),
-			lastRevision:   0,
+			moduleID:     r.ModuleID,
+			name:         r.config.Name,
+			metrics:      r.config.Metrics,
+			config:       &r.config,
+			retries:      r.retries,
+			db:           r.DB,
+			table:        r.config.Table,
+			results:      make(map[Obj]opResult),
+			lastRevision: 0,
 		}
 	)
 	_, tableInitWatch := r.config.Table.Initialized(startTxn)
