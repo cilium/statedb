@@ -334,8 +334,7 @@ func newRetryRegressionFixture(t *testing.T, batch bool) *retryRegressionFixture
 	cfg.Metrics = NewUnpublishedExpVarMetrics()
 	f.incr = incremental[*retryRegressionObject]{
 		db: f.db, table: f.table, config: cfg, metrics: cfg.Metrics,
-		primaryIndexer: f.table.PrimaryIndexer(),
-		results:        make(map[*retryRegressionObject]opResult),
+		results: make(map[*retryRegressionObject]opResult),
 		retries: newRetries(time.Second, time.Second, func(obj any) index.Key {
 			return index.Uint64(obj.(*retryRegressionObject).ID)
 		}),

@@ -15,14 +15,13 @@ import (
 
 // incremental is the shared context for incremental reconciliation and retries.
 type incremental[Obj comparable] struct {
-	metrics        Metrics
-	moduleID       cell.FullModuleID
-	name           string
-	config         *config[Obj]
-	retries        *retries
-	primaryIndexer statedb.Indexer[Obj]
-	db             *statedb.DB
-	table          statedb.RWTable[Obj]
+	metrics  Metrics
+	moduleID cell.FullModuleID
+	name     string
+	config   *config[Obj]
+	retries  *retries
+	db       *statedb.DB
+	table    statedb.RWTable[Obj]
 
 	// lastRevision is the table revision up to which reconciliation has been attempted.
 	lastRevision statedb.Revision

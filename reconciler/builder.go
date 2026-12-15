@@ -79,7 +79,6 @@ func Register[Obj comparable](
 		config:               cfg,
 		retries:              newRetries(cfg.RetryBackoffMinDuration, cfg.RetryBackoffMaxDuration, objectToKey),
 		externalPruneTrigger: make(chan struct{}, 1),
-		primaryIndexer:       idx,
 		progress:             newProgressTracker(),
 	}
 

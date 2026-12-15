@@ -57,14 +57,13 @@ func Derive[In, Out any](jobName string, transform func(obj In, deleted bool) (O
 
 		p.JobGroup.Add(job.OneShot(
 			jobName,
-			derive[In, Out]{p, jobName, transform, markInit}.loop),
+			derive[In, Out]{p, transform, markInit}.loop),
 		)
 	}
 }
 
 type derive[In, Out any] struct {
 	DeriveParams[In, Out]
-	jobName   string
 	transform func(obj In, deleted bool) (Out, DeriveResult)
 	markInit  func(WriteTxn)
 }

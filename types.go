@@ -371,10 +371,6 @@ type anyIndexer struct {
 	// name is the indexer name.
 	name string
 
-	// fromObject returns the key (or keys for multi-index) to index the
-	// object with.
-	fromObject func(object) index.KeySet
-
 	// fromString converts string into a key. Optional.
 	fromString func(string) (index.Key, error)
 
